@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Note | Sistema de Justicia Universal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00aaff;
+            --bg: #050505;
+            --surface: #111;
+            --text: #e0e0e0;
+            --accent: #00aaff;
+            --glow: rgba(0, 170, 255, 0.5);
+        }
+
+        .kira-mode {
+            --primary: #ff0000;
+            --accent: #ff0000;
+            --bg: #0a0000;
+            --surface: #1a0000;
+            --glow: rgba(255, 0, 0, 0.6);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Special Elite', cursive;
+            margin: 0;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Botón de Cambio de Modo */
+        .mode-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 0 20px var(--glow);
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .mode-switch:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+        header {
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, var(--surface) 0%, var(--bg) 100%);
+            border-bottom: 4px solid var(--primary);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 15px;
+            color: white;
+            text-shadow: 0 0 20px var(--primary);
+            margin: 0;
+            transition: 0.5s;
+        }
+
+        /* Secciones */
+        .container { max-width: 1200px; margin: auto; padding: 40px 20px; }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        /* Grid de Personajes */
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .char-card {
+            position: relative;
+            height: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            background: #000;
+            transition: 0.5s;
+        }
+
+        .char-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px var(--glow);
+        }
+
+        .char-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .char-card:hover img {
+            opacity: 1;
+            filter: grayscale(0%);
+        }
+
+        .char-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9) 70%);
+            box-sizing: border-box;
+        }
+
+        .char-overlay h3 { font-family: 'Oswald', sans-serif; font-size: 2rem; margin: 0; color: var(--primary); }
+
+        /* Reglas */
+        .notebook {
+            background: #e6e6e6;
+            color: #1a1a1a;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 15px 15px 0px var(--primary);
+            margin: 80px auto;
+            max-width: 800px;
+            transform: rotate(-1deg);
+            background-image: repeating-linear-gradient(#e6e6e6 0px, #e6e6e6 24px, #999 25px);
+            line-height: 25px;
+        }
+
+        /* Biblioteca de Mangas */
+        .manga-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .tomo {
+            background: var(--surface);
+            padding: 15px;
+            border-radius: 8px;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .tomo:hover {
+            background: #222;
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .tomo img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-read {
+            display: inline-block;
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-read:hover { filter: brightness(1.2); }
+
+        footer {
+            text-align: center;
+            padding: 100px 20px;
+            opacity: 0.4;
+            font-size: 0.8rem;
+        }
+
+    </style>
+</head>
+<body>
+
+<button class="mode-switch" onclick="toggleMode()">Activar Modo Kira</button>
+
+<header>
+    <h1 id="main-title">L : INVESTIGATION</h1>
+    <p id="sub-title" style="letter-spacing: 3px;">BASE DE DATOS DE LA INTERPOL - CASO KIRA</p>
+</header>
+
+<div class="container">
+    
+    <h2 class="section-title">Sujetos de Interés</h2>
+    <div class="char-grid">
+        <div class="char-card">
+            <img src="https://static.wikia.nocookie.net/deathnote/images/5/54/Light_Yagami_Anime.png" alt="Light">
+            <div class="char-overlay">
+                <h3>Light Yagami</h3>
+                <p>Estudiante sobresaliente. Sospechoso de ser Kira.</p>
+            </div>
+        </div>
+        <div class="char-card">
+            <img src="https://static.wikia.nocookie.net/deathnote/images/8/8d/L_Anime.png" alt="L">
+            <div class="char-overlay">
+                <h3>L Lawliet</h3>
+                <p>Detective encargado. Identidad protegida.</p>
+            </div>
+        </div>
+        <div class="char-card">
+            <img src="https://static.wikia.nocookie.net/deathnote/images/4/4c/Ryuk_Anime.png" alt="Ryuk">
+            <div class="char-overlay">
+                <h3>Ryuk</h3>
+                <p>Entidad Shinigami. Observador neutral.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="notebook">
+        <h2 style="margin-top: 0; font-family: serif; border-bottom: 2px solid #000;">HOW TO USE IT</h2>
+        <p>1. El humano cuyo nombre sea escrito en este cuaderno morirá.</p>
+        <p>2. Solo funciona si el escritor tiene el rostro de la persona en mente.</p>
+        <p>3. Si la causa de muerte se escribe en los siguientes 40 segundos, sucederá.</p>
+        <p>4. De no especificarse la causa, la persona morirá de un ataque al corazón.</p>
+    </div>
+
+    <h2 class="section-title" id="manga-section">Biblioteca de Tomos</h2>
+    <div class="manga-grid">
+        <div class="tomo">
+            <img src="https://m.media-amazon.com/images/I/910398lV9DL.jpg" alt="Tomo 1">
+            <p>TOMO 01</p>
+            <a href="https://mangaplus.shueisha.co.jp" class="btn-read" target="_blank">LEER AHORA</a>
+        </div>
+        <div class="tomo">
+            <img src="https://m.media-amazon.com/images/I/919XvB6T+HL.jpg" alt="Tomo 2">
+            <p>TOMO 02</p>
+            <a href="https://mangaplus.shueisha.co.jp" class="btn-read" target="_blank">LEER AHORA</a>
+        </div>
+        <div class="tomo">
+            <img src="https://m.media-amazon.com/images/I/91I6SntYvUL.jpg" alt="Tomo 13">
+            <p>TOMO 13 (GUÍA)</p>
+            <a href="https://mangaplus.shueisha.co.jp" class="btn-read" target="_blank">LEER AHORA</a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 Wammy's House Records. No escribir nombres reales en el código.</p>
+</footer>
+
+<script>
+    function toggleMode() {
+        const body = document.body;
+        const btn = document.querySelector('.mode-switch');
+        const title = document.getElementById('main-title');
+        const subtitle = document.getElementById('sub-title');
+
+        body.classList.toggle('kira-mode');
+
+        if (body.classList.contains('kira-mode')) {
+            btn.innerText = "Activar Modo L";
+            title.innerText = "KIRA : WORLD";
+            subtitle.innerText = "YO SOY EL DIOS DEL NUEVO MUNDO";
+            title.style.textShadow = "0 0 30px #ff0000";
+        } else {
+            btn.innerText = "Activar Modo Kira";
+            title.innerText = "L : INVESTIGATION";
+            subtitle.innerText = "BASE DE DATOS DE LA INTERPOL - CASO KIRA";
+            title.style.textShadow = "0 0 20px #00aaff";
+        }
+    }
+</script>
+
+</body>
+</html>
